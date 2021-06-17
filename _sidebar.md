@@ -1,2 +1,2 @@
 ### Inhaltsverzeichnis
-[Projekt TerrainTwin](project-terraintwin)
+[Projekt TerrainTwin](Projekt TerrainTwin)
