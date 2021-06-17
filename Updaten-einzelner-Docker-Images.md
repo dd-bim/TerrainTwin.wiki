@@ -1,4 +1,4 @@
-# Updaten direkt auf dem Server
+# Updaten einzelner Docker Images und Container auf dem Server
 ```shell script
 $ sudo docker images / sudo docker image ls
 ``` 
