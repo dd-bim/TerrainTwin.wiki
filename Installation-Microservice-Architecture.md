@@ -1,5 +1,3 @@
-# Installation Microservice Architecture
-
 ### Voraussetzungen
 - [Docker](https://docs.docker.com/engine/install/) Installation je nach Betriebssystem
 - [Docker-Compose](https://docs.docker.com/compose/install/) installieren (nur noch auf Server, in den Desktop Varianten wurde DockerCompose v2 bereits in Docker integriert)

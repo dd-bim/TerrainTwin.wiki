@@ -1,5 +1,3 @@
-# Basiskomponenten
-
 Unter dem Begriff Basiskomponenten werden alle Container zusammengefasst, die zur Speicherung persistenter Daten benötigt werden. 
 Zusätzlich kann pgAdmin als graphische Schnittstelle zum Verwalten der Postgres-Datenbank gestartet werden.
 

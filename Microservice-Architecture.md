@@ -1,5 +1,3 @@
-# Microservice Architecture
-
 Die Microservie Architektur (MSA) verbindet Programme und Funktionen für das Projekt TerrainTwin und stellt diese einheitlich über eine REST-Schnittstelle bereit. 
 
 - Grundlage für die MSA ist das Spring Boot Framework (Java)
