@@ -7,7 +7,7 @@ $ sudo docker images / sudo docker image ls
 ```shell script
 $ sudo docker inspect <image_id> 
 ``` 
--> für detailierte Informationen
+-> für detailierte Informationen eines Images
 
 ```shell script
 $ sudo docker ps 
