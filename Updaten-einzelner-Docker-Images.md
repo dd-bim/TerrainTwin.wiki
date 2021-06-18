@@ -1,4 +1,4 @@
-Mit dieser Anleitung können einzelne Container und Images in der Microservice Architecture geupdated werden, ohne den kompletten Stack herunterfahren zu müssen.
+Mit dieser Anleitung können einzelne Images und Container in der Microservice Architecture geupdated werden, ohne den kompletten Stack herunterfahren zu müssen.
 
 1. Auflisten aller laufenden Container:
 
@@ -12,13 +12,13 @@ $ docker ps
 $ docker stop <container_id> 
 ``` 
 Der Container sollte nun beim erneuten auflisten der Container nicht mehr zu sehen sein.  
-Um nun auch alle gestoppten Container angezeigt zu bekommen, wird dem Kommando zum Auflisten der Container ein `-a` hinzugefügt. Der Container wird wieder mit aufgelistet:
+Um auch alle gestoppten Container angezeigt zu bekommen, wird dem Kommando zum Auflisten der Container ein `-a` hinzugefügt. Der Container wird wieder mit aufgelistet:
 
 ```shell script
 $ docker ps -a 
 ``` 
 
-3. Mit dem nächsten Kommando wird der Container entgültig entfernt:
+1. Mit dem nächsten Kommando wird der Container entgültig entfernt:
 
 ```shell script
 $ docker rm <container_id> 
@@ -35,14 +35,14 @@ oder
 $ docker image ls
 ``` 
 
-Hier wird die Image-ID des veralteten Images in Erfahrung gebracht.  
+Hier wird die Image-ID des veralteten Images gefunden.  
 Für eine detaillierte Betrachtung des Images kann dieses Kommando verwendet werden:
 
 ```shell script
 $ docker inspect <image_id> 
 ``` 
 
-5. Mit der zuvor gefundenen Image-ID wird das alte Image gelöscht:
+1. Mit der Image-ID wird das alte Image gelöscht:
 
 ```shell script
 $ docker rmi <image_id> 
@@ -60,7 +60,7 @@ $ docker pull <image_name:image_tag>
 ``` 
 
 
-7. Als letztes wird der Container des neuen Images gestartet:
+1. Als letztes wird der Container des neuen Images gestartet:
 
 Ist der Container Teil eines Stacks, wird er über den Service-Namen seiner `docker-compose.yml`-Datei gestartet und zuvor das Image heruntergeladen:
 
