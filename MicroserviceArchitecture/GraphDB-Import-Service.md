@@ -10,3 +10,4 @@ Mit diesem Service können semantische Dateien in den Formaten `.ttl`, `.xml/rdf
 - Standardnamespace ist "_https://terrain.dd-bim.org/_" + Dateiname
 - GraphDB verhindert automatisch redundanten Import von Tripeln 
 - HTML-Interface verfügbar
+- REST-Schnittstelle empfängt Metadaten vom Postgres Importer und importirt diese als Triple in ein genanntes Repository

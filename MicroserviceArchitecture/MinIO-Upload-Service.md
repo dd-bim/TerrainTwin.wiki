@@ -4,7 +4,7 @@ Der MinioUploader kann zum hochladen von Dateien auf einen MinIO Object Storage 
 Zu jeder Datei kann eine `JSON`-Datei mit Metadaten erstellt und ebenfalls in den Object Storage hochgeladen werden. Einige Metadaten können über die Eingabemaske eingetragen werden. Die Angabe der Metadaten basiert auf der _DIN SPEC 91391-2:2019-04_. Für DGM können nocheinmal weitere Metadaten basierend auf den Anforderungen des Projektantrages zu TerrainTwin hinzugefügt werden. 
 Außerdem können Projektordner und deren Inhalt gelöscht werden.
 
-Funktionen im Überblick:
+Funktionen im Überblick (über die REST-Schnittstelle verfügbar):
 - Erstellen von Buckets im MinIO Object Storage
 - Löschen von Buckets mit samt deren enthaltenen Dateien
 - Hochladen von Dateien
