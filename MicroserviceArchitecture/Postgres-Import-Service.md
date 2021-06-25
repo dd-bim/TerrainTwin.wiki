@@ -1,8 +1,8 @@
 ## Postgres Import Service (Port:`7203`)
 
 - Angabe eines MinIO Bucket als Quellordner und einer Postgres Datenbank als Zieldatenbank, sowie eines GraphDB Repository
-- Prüfung ob Datenbank bereits über entsprechende Tabellen verfügt, wennn nicht wird Schemadatei zur Erstellung dieser ausgeführt
-- Tabellen in der Datenbank:  
+- bei Start des Containers Prüfung, ob Datenbank bereits über ein entsprechendes Schema und Tabellen verfügt, wennn nicht wird Schemadatei zur Erstellung dieser ausgeführt
+- Tabellen im Schema:  
   - point_2d
   - point_3d
   - line_2d
