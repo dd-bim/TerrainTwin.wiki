@@ -10,6 +10,6 @@
      - ...
 - Erweiterung mit Spring Mail ermöglicht Benachichtigungen per Mail, wenn sich Status eines Service ändert (Benachichtigung auch per Telegram, Slack, ... möglich)
 
-![Admin Server Dashboard](images/AdminServer.PNG)
+![Admin Server Dashboard](..\images/AdminServer.PNG)
 
 z.Z. noch keine ständige Ausgabe aller Logs, GraphDB Import Service ist unhealthy, obwohl er funktioniert

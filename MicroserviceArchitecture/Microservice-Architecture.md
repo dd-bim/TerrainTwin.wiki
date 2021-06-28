@@ -1,4 +1,4 @@
-Die Microservie Architektur (MSA) verbindet Programme und Funktionen für das Projekt TerrainTwin und stellt diese einheitlich über eine REST-Schnittstelle bereit. 
+Die Microservice Architektur (MSA) verbindet Programme und Funktionen für das Projekt TerrainTwin und stellt diese einheitlich über eine REST-Schnittstelle bereit. 
 
 - Grundlage für die MSA ist das Spring Boot Framework (Java)
 - für die Veröffentlichung der REST-API wird OpenAPI 3 verwendet 
@@ -6,7 +6,7 @@ Die Microservie Architektur (MSA) verbindet Programme und Funktionen für das Pr
 
 ## Aufbau, Funktionsweise und Starten der Microservice Architektur
 
-![Architektur](images/Architektur.PNG)
+![Architektur](..\images\Architektur.PNG)
 
 ### Komponenten
 [Discovery/Eureka Server](Discovery-Eureka-Server)  
@@ -56,7 +56,7 @@ Die Microservie Architektur (MSA) verbindet Programme und Funktionen für das Pr
 - Requests können direkt in API über Button "Try it out" verwendet werden
 - für Requests kann Domain bei "Servers" gewählt werden. `http://localhost:port` für lokale Installation ist fest implementiert, andere Domain kann über die Variable `DOMAIN_URL` in der `.env`-Datei hinzugefügt werden
 
-![Gateway-Swagger](images/Gateway_Swagger.PNG)
+![Gateway-Swagger](..\images/Gateway_Swagger.PNG)
 
 ## Bereitstellung der Microservice Architektur mittels Docker
 
