@@ -153,3 +153,7 @@ services:
 ```schell script
 $ docker-compose up -d
 ```
+
+## Volumes-Ordner
+- `configs`: enthält Konfigurationsdateien für die einzelnen Container, die zur Laufzeit in die Container gemountet werden, bzw. über den Config-Server bereitgestellt werden
+- `logs`: Logfiles der Container werden in diesem Ordner gesammelt
