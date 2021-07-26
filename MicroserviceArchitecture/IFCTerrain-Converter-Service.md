@@ -4,7 +4,7 @@ Kern der Anwendung ist der IFCTerrainCommand Converter des GitHub Projektes [Cit
 
 ### Funktionsweise
 - über REST-Schnittstelle werden der Bucket des MinIO Object Storage sowie die Konfigurationen für die Konvertierung als JSON eingegeben
-- alle folgenden Datein werden intern im Ordner `app/files` gespeichert
+- alle folgenden Dateien werden intern im Ordner `app/files` gespeichert
 - `JSON` wird über ein Java Objekt eingelesen und im Container als `*_configs.json`-Datei gespeichert
 - aus Configs wird Quelldateiname gelesen und im angegeben Bucket danach gesucht -> Datei wird in Container kopiert
 - interne Dateipfade werden gesetzt
@@ -29,6 +29,8 @@ Kern der Anwendung ist der IFCTerrainCommand Converter des GitHub Projektes [Cit
 </tbody>
 </table>
 
+- nicht alle Einstellungen werden für jede Konvertierung benötigt (siehe [IFCTerrain Wiki](https://github.com/dd-bim/City2BIM/wiki/IFCTerrain-Command))  
+  
 Configs-JSON (Bsp. alle möglichen Einstellungen ohne `filePath` und `logFilePath`):
 ```schell script
 {
