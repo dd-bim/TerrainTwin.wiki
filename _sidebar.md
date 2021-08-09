@@ -12,7 +12,7 @@
   - [Geometry Handler](MicroserviceArchitecture/Geometry-Handler)
   - [Dashboard Service](MicroserviceArchitecture/Dashboard-Service)
   - [Topology Service](MicroserviceArchitecture/Topology-Service)
-  - [IFCTerrain Converter Service](MicroserviceArchitecture/IFCTerrain-Converter-Service)
+  - [IFCTerrain Service](MicroserviceArchitecture/IFCTerrain-Service)
   - [Scheduler Service](MicroserviceArchitecture/Scheduler-Service)  
 - [Installation Microservice Architecture](Installation-Microservice-Architecture)  
 - [Updaten einzelner Docker Images und Container auf dem Server](Updaten-einzelner-Docker-Images)  

@@ -1,4 +1,4 @@
-## IFCTerrain Converter Service (Port:`7209`)
+## IFCTerrain Service (Port:`7209`)
 
 Kern der Anwendung ist der IFCTerrainCommand Converter des GitHub Projektes [City2BIM](https://github.com/dd-bim/City2BIM). Mit diesem lassen sich Gelände in verschiedenen Ausgangsformaten (z.B. `DXF`, `LandXML`, ...) nach `IFC` konvertieren. Der Converter ist in einem Docker Image zusammen mit einer Java-basierten REST API verpackt. Dazu sind in dem Alpine Image sowohl [OpenJDK](http://openjdk.java.net/) als auch [Mono](https://www.mono-project.com/) installiert. Mono ermöglicht es, `.NET`-basierte Software platformunabhängig zu verwenden. Verknüft ist die Anwendung mit einem MinIO Object Storage, von welchem die Quelldateien gelsen werden und in den die konvertierten `IFC`-Datein geschrieben werden.
 
