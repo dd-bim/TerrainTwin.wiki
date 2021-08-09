@@ -5,7 +5,7 @@ Der Geometry Handler verwaltet den Import und Export aller Geometrien in und aus
 ### Funktionsweise
 #### Import:  
 
-  `/geometry/import/bucket/{bucket}/graphDbRepo/{graphDbRepo}`
+**`[GET]`** `/geometry/import/bucket/{bucket}/graphDbRepo/{graphDbRepo}`
 
 - Angabe eines MinIO Bucket als Quellordner und einer Postgres Datenbank als Zieldatenbank, sowie eines GraphDB Repository
 - bei Start des Containers Prüfung, ob Datenbank bereits über ein entsprechendes Schema und Tabellen verfügt, wennn nicht wird Schemadatei zur Erstellung dieser ausgeführt
@@ -30,27 +30,30 @@ Der Geometry Handler verwaltet den Import und Export aller Geometrien in und aus
 - `TXT`- und `CSV`-Dateien werden nach `WKT`-Strings durchsucht und diese werden je nach Geometrietyp in die jeweilige Tabelle importiert
 - für jede importierte Geometrie werden Metadaten an den GraphDB Importer gesendet, der diese in Triple umwandelt und in das als Ziel angebene Repository importiert
 
+**`[GET]`** `/geometry/import/bucket/{bucket}/graphDbRepo/{graphDbRepo}/file/{filename}`
+- zusätzlich zum Vorherigen Angabe eines Dateinamens, sodass nur eine spezielle Datei importiert wird
+
 #### Export:  
 
-`/geometry/export/` 
+**`[GET]`** `/geometry/export/` 
 - Landing Page, auf der u.a. Verlinkungen auf die Unterseiten verseisen (noch nicht implementiert) 
     
-`/geometry/export/conformance` 
+**`[GET]`** `/geometry/export/conformance` 
 - gibt Konformitätsklassen aus Standards und Spezifikationen an (noch nicht implementiert, eventuell nicht benötigt)  
 
-`/geometry/export/collections`  
+**`[GET]`** `/geometry/export/collections`  
 - gibt die Namen aller Geometrie-Tabellen zurück
 
-`/geometry/export/collections/{collectionId}` 
+**`[GET]`** `/geometry/export/collections/{collectionId}` 
 - gibt Informatione über eine Tabelle zurück
 
-`/geometry/export/collections/{collectionId}/items`  
+**`[GET]`** `/geometry/export/collections/{collectionId}/items`  
 - gibt die ID's aller Elemente einer Tabelle zurück
   
-`/geometry/export/collections/{collectionId}/items/{featureId}` 
+**`[GET]`** `/geometry/export/collections/{collectionId}/items/{featureId}` 
 - gibt die Geometrie des Elementes mit der angegeben ID im Koordinatenreferenzsystem ETRS89 / UTM Zone 32N zurück
    
-`/geometry/export/collections/{collectionId}/items/{featureId}/epsg/{epsg}`
+**`[GET]`** `/geometry/export/collections/{collectionId}/items/{featureId}/epsg/{epsg}`
 - gibt die Geometrie des Elementes mit der angegeben ID im gewünschten Koordinatenreferenzsystem zurück  
   
     
