@@ -4,7 +4,7 @@ Der File Input Handler sucht im angegeben Bucket eines MinIO Object Storage nach
 Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem lassen sich neue GraphDB Repositories erstellen.
 
 ### Funktionsweise
-#### Import: 
+#### Import 
 
 **`[GET]`** `/inputhandler/import/miniobucket/{bucket}/repository/{repo}`
 
