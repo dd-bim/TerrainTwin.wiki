@@ -63,3 +63,21 @@ Außerdem können Projektordner und deren Inhalt gelöscht werden.
   }
 }
 ```
+
+### Wichtig für den Upload
+
+Die Größe hochladbarer Dateien wird sowohl durch den Browser als auch durch den Proxy-Server standardmäßig aus Sicherheitsgründen begrenzt. Die Grenze der maximalen Uploadgröße lässt sich jedoch ändern.
+
+1. Maximale Uploadgröße des Browsers in der Config-Datei des MinIO Upload Service festlegen:
+   ```shell
+spring:  
+    servlet:  
+        multipart:  
+            max-file-size: 1000MB  
+            max-request-size: 1000MB  
+   ```
+
+2. Maximale Dateigröße, die der Proxy-Server durchlässt in den Proxyeinstellungen auf dem Server unter `/etc/nginx/sites-enabled` festlegen:
+  ```shell 
+client_max_body_size 1000m;
+```
