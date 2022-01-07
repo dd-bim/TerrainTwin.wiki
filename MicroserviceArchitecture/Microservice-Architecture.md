@@ -23,7 +23,7 @@ Die Microservice Architektur (MSA) verbindet Programme und Funktionen für das P
 [IFCTerrain Service](IFCTerrain-Service)  
 [Semantic Connector und Semantic Connector Web](Semantic-Connector)  
 [BIMserver Query Service](BIMserver-Query-Service)  
-[Ifc Contour Creator](Ifc-Contour-Creator)  
+[IfcContour Creator](Ifc-Contour-Creator)  
 
 ... to be continued.
 
