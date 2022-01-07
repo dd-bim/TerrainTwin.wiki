@@ -1,8 +1,8 @@
 ### Inhaltsverzeichnis
 - [Projekt TerrainTwin](Projekt-TerrainTwin)  
 - [Microservice Architecture](MicroserviceArchitecture/Microservice-Architecture) 
-  - [Basiskomponenten](MicroserviceArchitecture/Basiskomponenten) 
-  - [Discovery/Eureka Server](MicroserviceArchitecture/Discovery-Eureka-Server)  
+  - [Basiskomponenten](MicroserviceArchitecture/Basiskomponenten.md) 
+  - [Discovery/Eureka Server](Microservicearchitecture/Discovery-Eureka-Server)  
   - [Config Server](MicroserviceArchitecture/Config-Server)
   - [Admin Server](MicroserviceArchitecture/Admin-Server) 
   - [Gateway Service](MicroserviceArchitecture/Gateway-Service)  
