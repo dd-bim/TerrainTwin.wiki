@@ -10,14 +10,21 @@ Die Microservice Architektur (MSA) verbindet Programme und Funktionen für das P
 
 ### Komponenten
 [Discovery/Eureka Server](Discovery-Eureka-Server)  
-[Config Server](Config-Server) 
-[Admin Server](Admin-Server) 
+[Config Server](Config-Server)   
+[Admin Server](Admin-Server)   
 [Gateway Service](Gateway-Service)  
 [MinIO Upload Service](MinIO-Upload-Service)  
-[GraphDB Import Service](GraphDB-Import-Service)  
+[File Input Handler](File-Input-Handler)  
 [Csv2Rdf Converter Service](Csv2Rdf-Converter-Service)  
-[Postgres Import Service](Postgres-Import-Service)
-[Dashboard Service](Dashboard-Service)   
+[Geometry Handler](Geometry-Handler)  
+[Dashboard Service](Dashboard-Service) 
+[Topology Service](Topology-Service)  
+[Scheduler Service](Scheduler-Service)  
+[IFCTerrain Service](IFCTerrain-Service)  
+[Semantic Connector und Semantic Connector Web](Semantic-Connector)  
+[BIMserver Query Service](BIMserver-Query-Service)  
+[Ifc Contour Creator](Ifc-Contour-Creator)  
+
 ... to be continued.
 
 ### allgemeine Ordnerstruktur

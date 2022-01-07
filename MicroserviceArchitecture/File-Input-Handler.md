@@ -1,6 +1,16 @@
 ## File Input Handler (Port:`7201`)
 
-Der File Input Handler sucht im angegeben Bucket eines MinIO Object Storage nach Dateien, die er verarbeiten kann. Find er Dateien in den Formaten `TTL`, `XML/RDF` und `OWL` , werden diese in ein GraphDB Repository importiert. Neben diesen Dateien werden auch alle `JSON`-Dateien, die Metadaten enthalten, in `RDF` umgewandelt und die Metadaten in das GraphDB Repository importiert. Dateien anderer Formate werden künftig an die jeweiligen Konverter gesendet, bevor sie ggf. in GraphDB importiert werden. `CSV`- und `TXT`-Dateien werden bereits an den Csv2Rdf Converter gesendet, sodass die konvertierte und auf MinIO hochgeladene `TTL`-Datei ebenfalls importiert werden kann. Wenn die Dateien `WKT`-Strings oder anderweitig Geometrien enthalten können, werden diese zum Import in die Postgres-Datenbank an den Geometrie Handler gesendet werden (derzeit alle Dateien in `XML`, `CSV`, `TXT`). Der [Geometry Handler](./Geometry-Handler) sendet Informationen zu den importierten Geometrien zurück, die in Triple umgewandelt und als Instanzen der Gemetrien in GraphDB importiert werden. Vom [Topology Service](./Topology-Service) ermittelte geometrische Beziehungen können ebenfalls in Triple umgewandelt und in die Datenbank importiert werden, um die darin enthaltenen Instanzen der Geometrien aus Postgres auf semantischer Ebene topologisch in Beziehung zu setzen. Beim Import wird im MinIO Bucket eine `bucketlist.txt` angelegt bzw. geupdated, in der die Namen der verarbeiteten Dateien gespeichert werden. Beim erneuten Ausführen des Imports wird die Liste gelesen und darauf stehende Dateien werden nicht erneut verarbeitet. Der Import kann mit dem [Scheduler Service](./Scheduler-Service) automatisert werden.
+Der File Input Handler sucht im angegeben Bucket eines MinIO Object Storage nach Dateien, die er verarbeiten kann. 
+
+Findet er Dateien in den Formaten `TTL`, `XML/RDF` und `OWL` , werden diese in ein GraphDB Repository importiert. Neben diesen Dateien werden auch alle `JSON`-Dateien, die Metadaten enthalten, in `RDF` umgewandelt und die Metadaten in das GraphDB Repository importiert. 
+
+Dateien anderer Formate werden künftig an die jeweiligen Konverter gesendet, bevor sie ggf. in GraphDB importiert werden. `CSV`- und `TXT`-Dateien werden bereits an den Csv2Rdf Converter gesendet, sodass die konvertierte und auf MinIO hochgeladene `TTL`-Datei ebenfalls importiert werden kann. 
+
+Wenn die Dateien `WKT`-Strings oder anderweitig Geometrien enthalten können, werden diese zum Import in die Postgres-Datenbank an den Geometrie Handler gesendet (derzeit alle Dateien in `XML`, `CSV`, `TXT`). Der [Geometry Handler](./Geometry-Handler) sendet Informationen zu den importierten Geometrien zurück, die in Triple umgewandelt und als Instanzen der Gemetrien in GraphDB importiert werden. Vom [Topology Service](./Topology-Service) ermittelte geometrische Beziehungen können ebenfalls in Triple umgewandelt und in die Datenbank importiert werden, um die darin enthaltenen Instanzen der Geometrien aus Postgres auf semantischer Ebene topologisch in Beziehung zu setzen.  
+
+`IFC`-Dateien werden auf den BIMserver hochgeladen, welcher Metadaten (ProjektId, RevisionsId) zurückgibt. Diese werden als Triple in GraphDB importiert, um eine Verknüpfung zum Modell im BIMserver herstellen zu können. Die `IFC`-Datei wird außerdem an den [IfcContour Creator](./Ifc-Contour-Creator) gesendet, welcher die Kontur des Gebäudegrundrisses als Datei auf MinIO speichert. Diese Datei wird vom File Input Handler gelesen und jeder Zeile eine Id vorangestellt. Wenn darin kein Extended WKT (`EWKT`) ist, wird jeder Zeile der EPSG-Code des Systems ETRS89 UTM 32 angehängt. Außerdem erhält die Datei eine Kopfzeile (id;wkt;epsg oder id;wkt) je nach Inhalt. Im Anschluss wird die Datei wieder auf MinIO hochgeladen und der [Geometry Handler](./Geometry-Handler) mit der Verarbeitug beauftragt.
+
+Bei jedem Import wird im MinIO Bucket eine `bucketlist.txt` angelegt bzw. geupdated, in der die Namen der verarbeiteten Dateien gespeichert werden. Beim erneuten Ausführen des Imports wird die Liste gelesen und darauf stehende Dateien werden nicht erneut verarbeitet. Der Import kann mit dem [Scheduler Service](./Scheduler-Service) automatisert werden.
 Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem lassen sich neue GraphDB Repositories erstellen.
 
 ### Funktionsweise
@@ -14,7 +24,9 @@ Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem 
 - leere Metadaten werden dabei ignoriert
 - Namespace der Triple wird, wenn vorhanden, auf Dateipfad der beschriebenen Datei gesetzt
 - Standardnamespace ist "_https://terrain.dd-bim.org/_" + Dateiname
-- GraphDB verhindert automatisch redundanten Import von Tripeln 
+- GraphDB verhindert automatisch redundanten Import von Tripeln
+- Geometriedateien werden an den Geometry Handler gesendet
+- `IFC- Dateien werden auf den BIMserver geladen und weiter verarbeitet 
 - [Scheduler Service](./Scheduler-Service) kann den Request automatisiert in festen Zeitintervallen ausführen
 
 **`[POST]`** `/inputhandler/import/topology/repository/{repo}`
@@ -23,16 +35,26 @@ Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem 
 - zum Schluss wird die Datei in GraphDB importiert
 
 **`[POST]`** `/inputhandler/import/postgresinfos`
-
 - REST-Schnittstelle empfängt Metadaten vom [Geometry Handler](./Geometry-Handler)
 - mit Prädikaten der TerrainTwin Ontologie werden diese als Triple in eine temporäre Datei im Container geschrieben
 - zum Schluss wird die Datei in GraphDB importiert
 
+**`[POST]`** `/inputhandler/import/triple/repository/{repo}`
+- Import eines einzelnen Triples in das angegebene GraphDB repository
+- Angabe des Triples als JSON:
+```shell
+  {
+    "subject": "string",
+    "predicate": "string",
+    "object": "string"
+  }
+```
+
 #### Update
 
 **`[POST]`** `/inputhandler/update/repository/{repo}`
-- alter und neuer Stand eines oder mehrerr Triple können über folgendes `JSON`-Schema angegebn werden:
-```schell
+- alter und neuer Stand eines oder mehrerr Triple können über folgendes `JSON`-Schema angegeben werden:
+```shell
 {
   "namespaces": {
     "additionalProp1": "string",
@@ -91,6 +113,9 @@ Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem 
 
 #### weitere Operationen
 
+**`[GET]`** `/inputhandler/repositories`
+- gibt die Namen aller Repositories aus
+
 **`[GET]`** `/inputhandler/namespaces/repository/{repo}`
 - gibt alle Namespaces in Form von URI und Präfix zurück, die in einem Repository verwendet wurden
 - kann z.B. vor dem Updaten oder Löschen von Triplen genutzt werden, um die dafür benötigten URI's zu erhalten
@@ -143,3 +168,7 @@ Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem 
 ```
 - das Schema liegt als Datei im volumes Ordner und wird zur Laufzeit in den Container gemountet (Dateiname: `repo-config.ttl`)
 - dadurch könne an den Einstellungen vom Administrator Änderungen für das Erstellen der Repositories in der Datei vorgenommen werden
+
+**`[GET]`** `/inputhandler/geometry/dimension/repo/{repo}`
+- gibt di Dimension eines bestimmten Geometrieobjektes im repository zurück
+- Angabe der IRI des Geometrieobjektes

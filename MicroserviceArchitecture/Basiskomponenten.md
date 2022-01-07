@@ -1,19 +1,19 @@
 Unter dem Begriff Basiskomponenten werden alle Container zusammengefasst, die zur Speicherung persistenter Daten benötigt werden. 
 Zusätzlich kann pgAdmin als graphische Schnittstelle zum Verwalten der Postgres-Datenbank gestartet werden.
 
-### GraphDB (`:7200`)
+### GraphDB (Port:`7200`)
 
 ```shell script
 $ docker-compose -f docker-compose.databases.yml up -d graphdb
 ```
 
-### MinIO (`:9000`)
+### MinIO (Port:`9000`)
 
 ```shell script
 $ docker-compose -f docker-compose.databases.yml up -d minio
 ```
 
-### PostgreSQL + PostGIS (`:5432`)
+### PostgreSQL + PostGIS (Port:`5432`)
 
 ```shell script
 # Service starten
@@ -23,7 +23,7 @@ $ docker-compose -f docker-compose.databases.yml up -d postgres
 $ docker-compose exec postgres psql -U postgres
 ```
 
-### pgAdmin (`:5433`)
+### pgAdmin (Port:`5433`)
 
 Eine einfache Administrationsoberfläche für PostgreSQL und PostGIS. Die Anwendung
 wird seit Version 4 auch als Service ausgeführt und kann so eingebunden werden.
@@ -33,3 +33,31 @@ beliebige Datenbankinstanzen angesprochen werden.
 ````shell script
 $ docker-compose -f docker-compose.databases.yml up -d pgadmin  
 ````
+
+### BIMserver (Port:`9005`)
+
+Auf den BIMserver werden alle IFC Dateien hochgeladen, sodass die API zum Erstellen von Abfragen an das jeweilige BIM-Modell verwendet werden kann.
+
+```shell script
+$ docker-compose -f docker-compose.databases.yml up -d bimserver
+```
+
+### GeoServer (Port:`8085`)
+
+```shell script
+$ docker-compose -f docker-compose.databases.yml up -d geoserver
+```
+
+### datacat stack (Port:`3000`, Datenbank Neo4j Port `7474`)
+
+Erstellung, Verwaltung und Bereitstellungen von Datenkatalogen 
+
+Besteht aus:
+- Frontend
+- API
+- Datenbank Neo4j
+- Mailserver (Ports: `2500`, `9080`, `9085`)
+
+```shell script
+$ docker-compose -f docker-compose.databases.yml up -d datacat_db datacat_api datacat_web datacat_mail
+```
