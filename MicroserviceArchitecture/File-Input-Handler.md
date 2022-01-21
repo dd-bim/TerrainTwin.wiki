@@ -13,6 +13,8 @@ Wenn die Dateien `WKT`-Strings oder anderweitig Geometrien enthalten können, we
 Bei jedem Import wird im MinIO Bucket eine `bucketlist.txt` angelegt bzw. geupdated, in der die Namen der verarbeiteten Dateien gespeichert werden. Beim erneuten Ausführen des Imports wird die Liste gelesen und darauf stehende Dateien werden nicht erneut verarbeitet. Der Import kann mit dem [Scheduler Service](./Scheduler-Service) automatisert werden.
 Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem lassen sich neue GraphDB Repositories erstellen.
 
+An den GraphDB Triplestore können über die API diverse Abfragen gestellt werden, die Daten einfügen, löschen oder abfragen. 
+
 ### Funktionsweise
 #### Import 
 
@@ -111,14 +113,7 @@ Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem 
 ```
 - damit lassen sich auch komplexere Befehle zum Löschen bestimmter Triple erstellen, die selbst mehrere Triple beinhalten
 
-#### weitere Operationen
-
-**`[GET]`** `/inputhandler/repositories`
-- gibt die Namen aller Repositories aus
-
-**`[GET]`** `/inputhandler/namespaces/repository/{repo}`
-- gibt alle Namespaces in Form von URI und Präfix zurück, die in einem Repository verwendet wurden
-- kann z.B. vor dem Updaten oder Löschen von Triplen genutzt werden, um die dafür benötigten URI's zu erhalten
+#### Create
 
 **`[GET]`** `/inputhandler/createRepo/{repo}`
 - erzeugt ein neues GraphDB Repository mit dem angegeben Namen
@@ -169,6 +164,27 @@ Neben dem Import können auch Triple geupdatet oder gelöscht werden. Außerdem 
 - das Schema liegt als Datei im volumes Ordner und wird zur Laufzeit in den Container gemountet (Dateiname: `repo-config.ttl`)
 - dadurch könne an den Einstellungen vom Administrator Änderungen für das Erstellen der Repositories in der Datei vorgenommen werden
 
+#### Request
+
+**`[GET]`** `/inputhandler/repositories`
+- gibt die Namen aller Repositories aus
+
+**`[GET]`** `/inputhandler/namespaces/repository/{repo}`
+- gibt alle Namespaces in Form von URI und Präfix zurück, die in einem Repository verwendet wurden
+- kann z.B. vor dem Updaten oder Löschen von Triplen genutzt werden, um die dafür benötigten URI's zu erhalten
+
+**`[GET]`** `/inputhandler/geometry/tinVersion/repo/{repo}`
+- gibt bei Eingabe einer TIN ID deren Version und, wenn vorhanden, die ID des orignal TIN zurück
+- Eingabe der TIN ID als Path Variable
+
+**`[GET]`** `/inputhandler/geometry/tinInfos/repo/{repo}`
+- gibt alle in GraphDB gespeicherten Informationen zu einem TIN zurück
+- Eingabe der TIN ID als Path Variable
+
+**`[GET]`** `/inputhandler/geometry/tinBreaklines/repo/{repo}`
+- gibt die Bruchkanten ID's der im TIN enthaltenen Bruchkanten zurück
+- Eingabe der TIN ID als Path Variable
+  
 **`[GET]`** `/inputhandler/geometry/dimension/repo/{repo}`
 - gibt di Dimension eines bestimmten Geometrieobjektes im repository zurück
 - Angabe der IRI des Geometrieobjektes

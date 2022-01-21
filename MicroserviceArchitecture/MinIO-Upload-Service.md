@@ -28,7 +28,7 @@ Außerdem können Projektordner und deren Inhalt gelöscht werden.
  
 
 **Metadatenstruktur inklusive Angabe des Dateipfades und des Zielordners:**
-```schell script
+```shell script
 {
   "file": "string",
   "bucket": "string",

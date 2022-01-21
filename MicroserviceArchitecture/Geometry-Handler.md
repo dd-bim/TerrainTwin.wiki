@@ -2,6 +2,8 @@
 
 Der Geometry Handler verwaltet den Import und Export aller Geometrien in und aus einer Postgres-Datenbank. Die Export API ist in Anlehnung an die [OGC API Specification](http://docs.opengeospatial.org/is/17-069r3/17-069r3.html) gestaltet und bietet Abfragemöglichkeiten auf verschiedenen Ebenen. Importiert werden `WKT`-Geometrien, welche aus verschienene Dateien gelesen bzw. erstellt werden (`XML`/`LandXML`, `TXT`/`CSV`). Während des Imports werden Informationen, wie die UUID, die räumliche und geometrische Dimension und der Pfad zur Quelldatei gesammelt und an den [File Input Handler](./File-Input-Handler) gesendet. Dieser erstellt daraus in der GraphDB-Datenbank eine Instanz der Geometrie, welche weiter semantisch angereichert und verlinkt werden kann. Jede Instanz erhält einen eindeutigen Link, über den sich die Geometrie in der Postgres-Datenbank zweifelsfrei über die REST-Schnittstelle abfragen lässt. 
 
+Außerdem kann der Geometry Handler zum updaten von TINs genutzt werden. Dafür werden die Veränderungen (hinzugefügte, entfernte Punkte, Bruchkanten) als JSON an die API gesendet. Damit wird das original TIn aus Postgres abgefragt. Es werden die Punkte verändert und ein neues TIN berechnet. Dafür wird die JTS Topoloy Suite verwendet. Das neue TIN wird in Postgres gespeichert und in Postgres werden die zugehörigen Daten, sowie die Verknüpfung zur älterne Version gespeichert. Hierfür wird eine Versionsnummer hochgezählt.
+
 ### Funktionsweise
 #### Import:  
 
@@ -56,5 +58,60 @@ Der Geometry Handler verwaltet den Import und Export aller Geometrien in und aus
 **`[GET]`** `/geometry/export/collections/{collectionId}/items/{featureId}/epsg/{epsg}`
 - gibt die Geometrie des Elementes mit der angegeben ID im gewünschten Koordinatenreferenzsystem zurück  
   
-    
+#### Query Information
+
+**`[GET]`** `/geometry/geometry/query/exteriorring/tinid/{id}`
+- gibt den Umring des eingegenen TIN als Polygon zurück
+
+#### Edit Geometry
+
+**`[POST]`** `/geometry/edit/updateTIN/repo/{repo}`
+- Berechnung eines neuen TIN nachdem das Ausgangs-TIN verändert wurde
+- Hinzufügen und Entfernen von Punkten, Einfügen von Bruchkanten
+- Eingabe erfolgt als JSON:
+```shell script
+[
+  {
+    "ObjectInfo": {
+      "CollectionId": "string",
+      "FeatureId": "string",
+      "SRID": int
+    },
+    "MetaInfos": {
+      "GroundChange": double,
+      "User": "string"
+    },
+    "Breaklines": [
+      [
+        [
+          x,
+          y,
+          z
+        ], ...
+      ],... 
+    ],
+    "AddedPoints": [
+      [
+        x,
+        y,
+        z
+      ], ...
+    ],
+    "RemovedPoints": [
+      [
+        x,
+        y,
+        z
+      ], ...
+    ]
+  }, ...
+]
+```
+- Berechnung des TIN erfogt als konforme Delauney Triangulation mit der Bibliothek [JTS](https://locationtech.github.io/jts/)  
+- neues TIN wird in Postgres gespeichert
+- TIN Metadaten werden in GraphDB importiert
+- außerdem wird Versionsnummer hochgezählt und Knoten für den Prozess TINUpdate angelegt 
+- Knoten enthält Angaben zu Input, Output und Original TIN des Update Prozesses
+
+
 Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
