@@ -177,10 +177,13 @@ An den GraphDB Triplestore können über die API diverse Abfragen gestellt werde
 - gibt bei Eingabe einer TIN ID deren Version und, wenn vorhanden, die ID des orignal TIN zurück
 - Eingabe der TIN ID als Path Variable
 
+**`[GET]`** `/inputhandler/geometry/tinAllVersions/repo/{repo}`
+- gibt alle TIN Versionen aus, die mit der eigebenen in Verbindung stehen 
+
 **`[GET]`** `/inputhandler/geometry/tinInfos/repo/{repo}`
 - gibt alle in GraphDB gespeicherten Informationen zu einem TIN zurück
 - Eingabe der TIN ID als Path Variable
-
+  
 **`[GET]`** `/inputhandler/geometry/tinBreaklines/repo/{repo}`
 - gibt die Bruchkanten ID's der im TIN enthaltenen Bruchkanten zurück
 - Eingabe der TIN ID als Path Variable

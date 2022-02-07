@@ -27,6 +27,8 @@ Die Microservice Architektur (MSA) verbindet Programme und Funktionen für das P
 
 ... to be continued.
 
+Alle Komponeten sind auf [Docker Hub](https://hub.docker.com/search?q=schi11er&type=image) verfügbar.
+
 ### allgemeine Ordnerstruktur
   - Komponentenname
     - Dockerfile
