@@ -58,6 +58,9 @@ Außerdem kann der Geometry Handler zum updaten von TINs genutzt werden. Dafür 
 **`[GET]`** `/geometry/export/collections/{collectionId}/items/{featureId}/epsg/{epsg}`
 - gibt die Geometrie des Elementes mit der angegeben ID im gewünschten Koordinatenreferenzsystem zurück  
   
+Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
+
+
 #### Query Information
 
 **`[GET]`** `/geometry/geometry/query/exteriorring/tinid/{id}`
@@ -109,9 +112,14 @@ Außerdem kann der Geometry Handler zum updaten von TINs genutzt werden. Dafür 
 ```
 - Berechnung des TIN erfogt als konforme Delauney Triangulation mit der Bibliothek [JTS](https://locationtech.github.io/jts/)  
 - neues TIN wird in Postgres gespeichert
+- Massenänderungen zwischen den TINs werden berechnet
 - TIN Metadaten werden in GraphDB importiert
 - außerdem wird Versionsnummer hochgezählt und Knoten für den Prozess TINUpdate angelegt 
-- Knoten enthält Angaben zu Input, Output und Original TIN des Update Prozesses
+- Knoten enthält Angaben zu Input, Output und Original TIN des Update Prozesses, sowie Aushub, Aufschüttung und Massenänderung gesamt
 
+### Calculate with Geometry
 
-Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
+**`[POST]`** `/geometry/calc/massDifference/firstTIN/{firstTinId}/secondTIN/{secondTinId}`
+- Eingabe zweier TINs, die den gleichen Bereich abbilden, in dem Änderungen vorgenommen worden
+- optional: Verwendung einer Bruchkante oder Eingabe eines geschlossenen und im Bereich der TINs liegenden WKT LineStrings als Begrenzung für die Berechnung
+- augegeben werden die gesamte Massenänderung, sowie die Aufschlüsselung in Aushub und Aufschüttung
