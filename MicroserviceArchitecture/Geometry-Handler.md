@@ -123,3 +123,15 @@ Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
 - Eingabe zweier TINs, die den gleichen Bereich abbilden, in dem Änderungen vorgenommen worden
 - optional: Verwendung einer Bruchkante oder Eingabe eines geschlossenen und im Bereich der TINs liegenden WKT LineStrings als Begrenzung für die Berechnung
 - augegeben werden die gesamte Massenänderung, sowie die Aufschlüsselung in Aushub und Aufschüttung
+
+**`[POST]`** `/geometry/calc/gradient`
+- Eingabe eines TIN, eines darauf liegenden Punktes und eines Radius zum Puffern um den Punkt
+- alle Dreiecke des TIN werden gesucht, die vom Pufferpolygon überlappt werden
+- für jedes Dreieck wird die Neigung bestimmt
+- aus Liste mit allen Neigungen im Pufferbereich werden 
+  - Anzahl der betroffenen Flächen
+  - minimale Neigung
+  - maximale Neigung
+  - durchschnittliche Neigung
+  - Median der Neigung
+  bestimmt
