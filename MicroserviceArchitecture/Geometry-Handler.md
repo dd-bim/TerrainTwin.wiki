@@ -117,7 +117,7 @@ Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
 - außerdem wird Versionsnummer hochgezählt und Knoten für den Prozess TINUpdate angelegt 
 - Knoten enthält Angaben zu Input, Output und Original TIN des Update Prozesses, sowie Aushub, Aufschüttung und Massenänderung gesamt
 
-### Calculate with Geometry
+#### Calculate with Geometry
 
 **`[POST]`** `/geometry/calc/massDifference/firstTIN/{firstTinId}/secondTIN/{secondTinId}`
 - Eingabe zweier TINs, die den gleichen Bereich abbilden, in dem Änderungen vorgenommen worden
@@ -133,5 +133,5 @@ Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
   - minimale Neigung
   - maximale Neigung
   - durchschnittliche Neigung
-  - Median der Neigung
-  bestimmt
+  - Median der Neigung  
+bestimmt

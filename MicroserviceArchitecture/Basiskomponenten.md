@@ -36,7 +36,8 @@ $ docker-compose -f docker-compose.databases.yml up -d pgadmin
 
 ### BIMserver (Port:`9005`)
 
-Auf den BIMserver werden alle IFC Dateien hochgeladen, sodass die API zum Erstellen von Abfragen an das jeweilige BIM-Modell verwendet werden kann.
+Auf den BIMserver werden alle IFC Dateien hochgeladen, sodass die API zum Erstellen von Abfragen an das jeweilige BIM-Modell verwendet werden kann.  
+Nach dem ersten Starten des Containers muss der BIMserver manuell eingerichtet werde. Das heißt, es muss ein Admin angelegt werden und es müssen die gewünscheten Plugins installiert werden, wofür eine Internetverbindug benötigt wird. Es wird empfohlen, alle vorgeschlagenen Plugins zu installieren.
 
 ```shell script
 $ docker-compose -f docker-compose.databases.yml up -d bimserver
