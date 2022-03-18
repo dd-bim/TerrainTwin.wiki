@@ -39,6 +39,12 @@ $ docker-compose -f docker-compose.databases.yml up -d pgadmin
 Auf den BIMserver werden alle IFC Dateien hochgeladen, sodass die API zum Erstellen von Abfragen an das jeweilige BIM-Modell verwendet werden kann.  
 Nach dem ersten Starten des Containers muss der BIMserver manuell eingerichtet werde. Das heißt, es muss ein Admin angelegt werden und es müssen die gewünscheten Plugins installiert werden, wofür eine Internetverbindug benötigt wird. Es wird empfohlen, alle vorgeschlagenen Plugins zu installieren.
 
+Für Version 1.5.182 und 1.5.183 (inoffizielle Version 01/22):  
+Für eine richtige Anzeige der Ifc Modelle im BIMvie.ws Viewer muss in dessen Oberfläche unter _Server -> Installed Plugin Bundles -> IfcOpenshell-BIMserver-plugin -> IfcOpenShell_ die CommitSha Version auf die aktuelle Version (Stand 03/22: 721fe47) geändert werden. Danach Speichern und den BIMserver neu starten.  
+  
+https://github.com/opensourceBIM/BIMserver/issues/1207#issuecomment-878117652  
+https://github.com/opensourceBIM/BIMserver/issues/1103 
+
 ```shell script
 $ docker-compose -f docker-compose.databases.yml up -d bimserver
 ```
