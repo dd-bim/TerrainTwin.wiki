@@ -20,3 +20,4 @@
 - [Installation Microservice Architecture](Installation-Microservice-Architecture)  
 - [Updaten einzelner Docker Images und Container auf dem Server](Updaten-einzelner-Docker-Images)  
 - [Literatur](Literatur)
+- [Ifc Modellabfrage mit dem BIMserver](BIMserver-Querying.md) 
