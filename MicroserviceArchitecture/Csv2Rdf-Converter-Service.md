@@ -1,6 +1,6 @@
 ## Csv2Rdf Converter Service (Port:`7202`)
 
-Der Csv2Rdf Converter Service konvertiert `CSV`- und `TXT`-Dateien zu mit `Turtle` serialisierten `RDF`-Dateien. Die Quelldatei kann dabei sowohl lokal als auch in einem MinIO Object Storage legen.
+Der Csv2Rdf Converter Service konvertiert `CSV`- und `TXT`-Dateien zu mit `Turtle` serialisierten `RDF`-Dateien. Die Quelldatei kann dabei sowohl lokal als auch in einem MinIO Object Storage liegen.
 
 ### Funktionsweise
 

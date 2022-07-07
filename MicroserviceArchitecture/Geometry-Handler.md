@@ -1,8 +1,8 @@
 ## Geometry Handler (Port:`7203`)
 
-Der Geometry Handler verwaltet den Import und Export aller Geometrien in und aus einer Postgres-Datenbank. Die Export API ist in Anlehnung an die [OGC API Specification](http://docs.opengeospatial.org/is/17-069r3/17-069r3.html) gestaltet und bietet Abfragemöglichkeiten auf verschiedenen Ebenen. Importiert werden `WKT`-Geometrien, welche aus verschienene Dateien gelesen bzw. erstellt werden (`XML`/`LandXML`, `TXT`/`CSV`). Während des Imports werden Informationen, wie die UUID, die räumliche und geometrische Dimension und der Pfad zur Quelldatei gesammelt und an den [File Input Handler](./File-Input-Handler) gesendet. Dieser erstellt daraus in der GraphDB-Datenbank eine Instanz der Geometrie, welche weiter semantisch angereichert und verlinkt werden kann. Jede Instanz erhält einen eindeutigen Link, über den sich die Geometrie in der Postgres-Datenbank zweifelsfrei über die REST-Schnittstelle abfragen lässt. 
+Der Geometry Handler verwaltet den Import und Export aller Geometrien in und aus einer Postgres-Datenbank. Die Export API ist in Anlehnung an die [OGC API Specification](http://docs.opengeospatial.org/is/17-069r3/17-069r3.html) gestaltet und bietet Abfragemöglichkeiten auf verschiedenen Ebenen. Importiert werden `WKT`-Geometrien, welche aus verschiedenen Dateien gelesen bzw. erstellt werden (`XML`/`LandXML`, `TXT`/`CSV`). Während des Imports werden Informationen, wie die UUID, die räumliche und geometrische Dimension und der Pfad zur Quelldatei gesammelt und an den [File Input Handler](./File-Input-Handler) gesendet. Dieser erstellt daraus in der GraphDB-Datenbank eine Instanz der Geometrie, welche weiter semantisch angereichert und verlinkt werden kann. Jede Instanz erhält einen eindeutigen Link, über den sich die Geometrie in der Postgres-Datenbank zweifelsfrei über die REST-Schnittstelle abfragen lässt. 
 
-Außerdem kann der Geometry Handler zum updaten von TINs genutzt werden. Dafür werden die Veränderungen (hinzugefügte, entfernte Punkte, Bruchkanten) als JSON an die API gesendet. Damit wird das original TIn aus Postgres abgefragt. Es werden die Punkte verändert und ein neues TIN berechnet. Dafür wird die JTS Topoloy Suite verwendet. Das neue TIN wird in Postgres gespeichert und in Postgres werden die zugehörigen Daten, sowie die Verknüpfung zur älteren Version gespeichert. Hierfür wird eine Versionsnummer hochgezählt.
+Außerdem kann der Geometry Handler zum Updaten von TINs genutzt werden. Dafür werden die Veränderungen (hinzugefügte, entfernte Punkte, Bruchkanten) als JSON an die API gesendet. Damit wird das originale TIN aus Postgres abgefragt. Es werden die Punkte verändert und ein neues TIN berechnet. Dafür wird die JTS Topology Suite verwendet. Das neue TIN wird in Postgres gespeichert und in Postgres werden die zugehörigen Daten, sowie die Verknüpfung zur älteren Version gespeichert. Hierfür wird eine Versionsnummer hochgezählt.
 
 ### Funktionsweise
 #### Import:  
@@ -10,7 +10,7 @@ Außerdem kann der Geometry Handler zum updaten von TINs genutzt werden. Dafür 
 **`[GET]`** `/geometry/import/bucket/{bucket}/graphDbRepo/{graphDbRepo}`
 
 - Angabe eines MinIO Bucket als Quellordner und einer Postgres Datenbank als Zieldatenbank, sowie eines GraphDB Repository
-- bei Start des Containers Prüfung, ob Datenbank bereits über ein entsprechendes Schema und Tabellen verfügt, wennn nicht wird Schemadatei zur Erstellung dieser ausgeführt
+- bei Start des Containers Prüfung, ob Datenbank bereits über ein entsprechendes Schema und Tabellen verfügt, wenn nicht wird Schemadatei zur Erstellung dieser ausgeführt
 - Tabellen im Schema:  
   - point_2d
   - point_3d
@@ -30,7 +30,7 @@ Außerdem kann der Geometry Handler zum updaten von TINs genutzt werden. Dafür 
 - existieren Bruchkanten, werden diese als `WKT-LINESTRING` in die Tabelle `dtm_breaklines` importiert 
 - besondere Punkte werden als `WKT-POINT Z` in die Tabelle `dtm_specialpoints`importiert
 - `TXT`- und `CSV`-Dateien werden nach `WKT`-Strings durchsucht und diese werden je nach Geometrietyp in die jeweilige Tabelle importiert
-- für jede importierte Geometrie werden Metadaten an den [File Input Handler](./Discovery-Eureka-Server) gesendet, der diese in Triple umwandelt und in das als Ziel angebene Repository importiert
+- für jede importierte Geometrie werden Metadaten an den [File Input Handler](./Discovery-Eureka-Server) gesendet, der diese in Triple umwandelt und in das als Ziel angegebene Repository importiert
 
 **`[GET]`** `/geometry/import/bucket/{bucket}/graphDbRepo/{graphDbRepo}/file/{filename}`
 - zusätzlich zum Vorherigen Angabe eines Dateinamens, sodass nur eine spezielle Datei importiert wird
@@ -38,7 +38,7 @@ Außerdem kann der Geometry Handler zum updaten von TINs genutzt werden. Dafür 
 #### Export:  
 
 **`[GET]`** `/geometry/export/` 
-- Landing Page, auf der u.a. Verlinkungen auf die Unterseiten verseisen (noch nicht implementiert) 
+- Landing Page, auf der u.a. Verlinkungen auf die Unterseiten verweisen (noch nicht implementiert) 
     
 **`[GET]`** `/geometry/export/conformance` 
 - gibt Konformitätsklassen aus Standards und Spezifikationen an (noch nicht implementiert, eventuell nicht benötigt)  
@@ -64,7 +64,7 @@ Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
 #### Query Information
 
 **`[GET]`** `/geometry/geometry/query/exteriorring/tinid/{id}`
-- gibt den Umring des eingegenen TIN als Polygon zurück
+- gibt den Umring des eingegebenen TIN als Polygon zurück
 
 #### Edit Geometry
 
@@ -110,7 +110,7 @@ Alle Abfragen werden als SQL-Befehl an die Datenbank gesendet.
   }, ...
 ]
 ```
-- Berechnung des TIN erfogt als konforme Delauney Triangulation mit der Bibliothek [JTS](https://locationtech.github.io/jts/)  
+- Berechnung des TIN erfolgt als konforme Delaunay Triangulation mit der Bibliothek [JTS](https://locationtech.github.io/jts/)  
 - neues TIN wird in Postgres gespeichert
 - Massenänderungen zwischen den TINs werden berechnet
 - TIN Metadaten werden in GraphDB importiert

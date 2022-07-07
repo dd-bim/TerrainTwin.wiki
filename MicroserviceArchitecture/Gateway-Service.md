@@ -1,5 +1,3 @@
 ## Gateway Service (Port:`8084`)
 
-- organisiert Verfügbarkeit der Microservices über einen Endpunkt
-- stellt REST-API's der Microservices nach außen bereit
-- kann für Authentifizierung und Sicherheitsüberprüfung verwendet werden
+Der Gateway Service organisiert die Erreichbarkeit der Microservices von außerhalb des Servers über einen Zugangspunkt. Konkret werden darüber die REST-API's der Microservices nach außen bereitgestellt, die voll Anderen genutzt werden dürfen. Jeder Microservice ist über einen anderen Port erreichbar. Diese Pfade werden vom Gateway Service auf einen einzelnen Port geroutet und nach außen sichtbar gemacht. Das Gateway kann zukünftig auch für die Authentifizierung und Sicherheitsüberprüfung verwendet werden, um nur bestimmten Nutzern Zugriff auf die API's zu gewähren.

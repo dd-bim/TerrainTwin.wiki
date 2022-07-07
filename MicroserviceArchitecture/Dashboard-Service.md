@@ -1,5 +1,3 @@
 ## Dashboard Service (Port:`7205`)
 
-- fasst Informationen über Geometrien der Postgres Datenbank zusammen
-- Art und Anzahl der Geometrien
-- Auflistung von Duplikaten
+Der Dashboard Service fasst Informationen über die Geometrien der Postgres Datenbank zusammen. Er gibt einen Überblick über Art und Anzahl der in einem Schema vorhandenen Geometrien und prüft, ob es unter den Geometrieeinträgen Duplikate gibt. 

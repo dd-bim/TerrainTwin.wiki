@@ -1,5 +1,5 @@
 ## Semantic Connector (API Port:`7207` Web Port:`7211`)
-Der Semantic Connector dient dazu, semantische Verlinkungen per Hand zwischen Instanzen im Triplestore zu erstellen, den Instanzen Klassen zuzuweisen und Merkmale aus einer in datacat erstellten Datenkatalog-Ontologie anzuhängen. Die Weboberfläche wurde mit React programmiert und greift auf die API zu, welche mit Swagger OpenAPI 3.0 bereitgestellt wird. Zur Zeit sind API und Web noch zwei eigenständige Container. Eventuell lassen diese sich noch zu einem vereinen.
+Der Semantic Connector dient dazu, semantische Verlinkungen per Hand zwischen Instanzen im Triplestore zu erstellen, den Instanzen Klassen zuzuweisen und Merkmale aus einer in datacat erstellten Datenkatalog-Ontologie anzuhängen. Die Weboberfläche wurde mit React programmiert und greift auf die API zu, welche mit Swagger OpenAPI 3.0 bereitgestellt wird. Zurzeit sind API und Web noch zwei eigenständige Applikationen. Zukünftig lassen diese noch zu einer Anwendung vereinen.
 
 ### Funktionsweise API
 

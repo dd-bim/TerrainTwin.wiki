@@ -1,7 +1,7 @@
 ## MinIO Upload Service (Port:`7204`)
 
-Der MinioUploader kann zum hochladen von Dateien auf einen MinIO Object Storage über den Browser verwendet werden. 
-Zu jeder Datei kann eine `JSON`-Datei mit Metadaten erstellt und ebenfalls in den Object Storage hochgeladen werden. Einige Metadaten können über die Eingabemaske eingetragen werden. Die Angabe der Metadaten basiert auf der _DIN SPEC 91391-2:2019-04_. Für DGM können nocheinmal weitere Metadaten basierend auf den Anforderungen des Projektantrages zu TerrainTwin hinzugefügt werden. 
+Der MinIO Upload Service kann zum Hochladen von Dateien auf einen MinIO Object Storage über den Browser verwendet werden. 
+Zu jeder Datei kann eine `JSON`-Datei mit Metadaten erstellt und ebenfalls in den Object Storage hochgeladen werden. Einige Metadaten können über die Eingabemaske eingetragen werden. Die Angabe der Metadaten basiert auf der _DIN SPEC 91391-2:2019-04_. Für DGM können noch einmal weitere Metadaten, in Anlehnung an die _DIN 18740-6_, basierend auf den Anforderungen des Projektantrages zu TerrainTwin hinzugefügt werden. 
 Außerdem können Projektordner und deren Inhalt gelöscht werden.
 
 ### Funktionsweise

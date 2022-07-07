@@ -49,6 +49,24 @@ https://github.com/opensourceBIM/BIMserver/issues/1103
 $ docker-compose -f docker-compose.databases.yml up -d bimserver
 ```
 
+Proxy-Einstellungen auf dem Server zum erreichen des BIMserver
+```shell script
+location /bimserver/ {
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Host $http_host;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+
+        proxy_pass http://localhost:9005/;
+        }
+
+```
+- bimvie.ws ist auf dem Server nur über die `https` / `ssl` Verbindung verfügbar
+- `http` verursacht einen WebSocket Error, der mit den genannten Einstellungen nicht behoben wird
+  
 ### GeoServer (Port:`8085`)
 
 ```shell script
