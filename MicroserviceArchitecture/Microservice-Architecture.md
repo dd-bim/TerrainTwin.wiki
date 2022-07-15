@@ -6,7 +6,7 @@ Die Microservice Architektur (MSA) verbindet Programme und Funktionen für das P
 
 ## Aufbau, Funktionsweise und Starten der Microservice Architektur
 
-![Architektur](../images/Architektur.PNG)
+![Architektur](images/Architektur.PNG)
 
 ### Komponenten
 [Discovery/Eureka Server](MicroserviceArchitecture/Discovery-Eureka-Server)  
