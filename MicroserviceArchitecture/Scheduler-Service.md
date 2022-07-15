@@ -5,7 +5,7 @@ Der Scheduler Services ermöglicht es, den Dateiimport über den [File Input Han
 ### Funktionsweise
 #### Web-Client
 
-![Scheduler Service Web-Client](../images/Scheduler_Web_Client.PNG)
+![Scheduler Service Web-Client](images/Scheduler_Web_Client.PNG)
 
 #### REST-API
 
