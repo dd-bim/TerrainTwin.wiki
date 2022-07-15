@@ -1,5 +1,5 @@
 ### Inhaltsverzeichnis
-- [Projekt TerrainTwin](Projekt-TerrainTwin)  
+- [Projekt TerrainTwin](https://github.com/dd-bim/datacat/wiki/Projekt-TerrainTwin)  
 - [Microservice Architecture](MicroserviceArchitecture/Microservice-Architecture) 
   - [Basiskomponenten](MicroserviceArchitecture/Basiskomponenten) 
   - [Discovery/Eureka Server](MicroserviceArchitecture/Discovery-Eureka-Server)  
