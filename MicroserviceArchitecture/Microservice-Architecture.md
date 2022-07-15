@@ -65,7 +65,7 @@ Alle Komponeten sind auf [Docker Hub](https://hub.docker.com/search?q=schi11er&t
 - Requests können direkt in API über Button "Try it out" verwendet werden
 - für Requests kann Domain bei "Servers" gewählt werden. `http://localhost:port` für lokale Installation ist fest implementiert, andere Domain kann über die Variable `DOMAIN_URL` in der `.env`-Datei hinzugefügt werden
 
-![Gateway-Swagger](../images/Gateway_Swagger.PNG)
+![Gateway-Swagger](images/Gateway_Swagger.PNG)
 
 ## Bereitstellung der Microservice Architektur mittels Docker
 
